@@ -11,7 +11,7 @@ async function connectDb(uri = env.mongoUri) {
 
   mongoose.set('strictQuery', true);
   await mongoose.connect(uri, {
-    serverSelectionTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 10000,
   });
   isConnected = true;
   return mongoose.connection;

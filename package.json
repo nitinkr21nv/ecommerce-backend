@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Copper E-Commerce Backend API & Storefront with MongoDB, Mongoose, JWT, bcrypt, cart, orders, and Copper Admin Dashboard.",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",

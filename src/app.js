@@ -17,6 +17,7 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 function createApp({ enableLogging = true } = {}) {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({

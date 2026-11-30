@@ -3,9 +3,17 @@ const { connectDb, closeDb } = require('./db/database');
 const { seedIfEmpty } = require('./db/seed');
 const { createApp } = require('./app');
 
+function maskMongoUri(uri) {
+  return String(uri).replace(/\/\/([^:]+):([^@]+)@/, '//***:***@');
+}
+
 async function startServer() {
+  if (env.nodeEnv === 'production' && !process.env.MONGO_URI) {
+    throw new Error('MONGO_URI environment variable is required in production (e.g., MongoDB Atlas connection string).');
+  }
+
   await connectDb(env.mongoUri);
-  console.log(`Connected to MongoDB: ${env.mongoUri}`);
+  console.log(`Connected to MongoDB: ${maskMongoUri(env.mongoUri)}`);
 
   const seeded = await seedIfEmpty();
   if (seeded) {
@@ -14,8 +22,8 @@ async function startServer() {
 
   const app = createApp();
   const server = app.listen(env.port, () => {
-    console.log(`\nCopper E-Commerce Store & Admin running at http://localhost:${env.port}`);
-    console.log(`API Health: http://localhost:${env.port}/api/health\n`);
+    console.log(`\nCopper E-Commerce Store & Admin running on port ${env.port}`);
+    console.log(`Health endpoint: /api/health\n`);
   });
 
   const shutdown = async () => {
