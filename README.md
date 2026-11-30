@@ -5,8 +5,6 @@ A full-stack e-commerce application powered by **Node.js**, **Express**, **Mongo
 ## Live Demo
 
 - **Live Storefront:** https://copper-ecommerce.onrender.com
-- **Live Admin Dashboard:** https://copper-ecommerce.onrender.com/admin
-- **API Health Check:** https://copper-ecommerce.onrender.com/api/health
 
 > [!NOTE]
 > Hosted on Render's free tier — the first request after inactivity may take ~30–50 seconds to wake up.
