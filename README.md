@@ -1,4 +1,4 @@
-# Copper — E-Commerce Backend API & Storefront
+# Copper - E-Commerce Backend API & Storefront
 
 A full-stack e-commerce application powered by **Node.js**, **Express**, **MongoDB + Mongoose**, **bcryptjs**, **JWT**, and **Zod**, featuring a Flipkart-style customer storefront, 4-step checkout, order tracking, and the Copper Admin Dashboard.
 
